@@ -15,6 +15,12 @@ namespace Reverie.Game
 
         public override void OnUpdate()
         {
+            if (Input.AttackPressed)
+            {
+                Machine.ChangeState(PlayerStateId.Attack);
+                return;
+            }
+
             if (Mathf.Abs(Input.MoveAxis.x) > 0.01f)
                 Machine.ChangeState(PlayerStateId.Ground_Move);
         }

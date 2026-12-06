@@ -7,6 +7,8 @@ namespace Reverie.Game
     public static class PlayerAnim
     {
         public const string Idle = "乔安娜_待机";
-        public const string Move = "乔安娜_行走";
+        public const string Move1 = "乔安娜_起跑";
+        public const string Move2 = "乔安娜_奔跑";
+        public const string Move3= "乔安娜_停跑";
     }
 }

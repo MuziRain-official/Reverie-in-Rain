@@ -18,9 +18,9 @@ namespace Reverie.Game
         Air_Land,
 
         // —— 攻击 ——
-        Attack_Light,
-        Attack_Heavy,
-        Attack_Combo,
+        // 只有一个 Attack：打的是哪一招由招式表决定，不再是状态。
+        // 轻1→轻2→…→重1 这类派生在 AttackState 内部走，不切状态。
+        Attack,
 
         // —— 受击 ——
         Hurt,

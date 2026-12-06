@@ -11,6 +11,7 @@ namespace Reverie.Game
             
             Register(PlayerStateId.Ground_Idle,new IdleState(this));
             Register(PlayerStateId.Ground_Move,new MoveState(this));
+            Register(PlayerStateId.Attack,    new AttackState(this));
             
         }
         

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "root": "F:\\UnityDemo\\Reverie-in-Rain",
+  "projectName": "Reverie-in-Rain",
+  "engine": "6000.3.11f1",
+  "engineLine": "6000.3",
+  "generatedAt": "2026-11-27T07:45:36.461Z",
+  "packages": {
+    "pipeline": "URP",
+    "pipelineVersion": "17.3.0",
+    "inputSystem": "1.19.0",
+    "testFramework": "1.6.0",
+    "unityMcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
+    "dependencyCount": 53
+  },
+  "asmdefs": [
+    {
+      "name": "Game",
+      "path": "Assets/Scripts/Game/Game.asmdef",
+      "references": [
+        "GameFram",
+        "GameFram"
+      ],
+      "editorOnly": false,
+      "excludePlatforms": [],
+      "autoReferenced": false
+    },
+    {
+      "name": "GameFramework.Core",
+      "path": "Assets/Scripts/GameFramework/Core/GameFramework.Core.asmdef",
+      "references": [],
+      "editorOnly": false,
+      "excludePlatforms": [],
+      "autoReferenced": false
+    },
+    {
+      "name": "GameFramework.Editor",
+      "path": "Assets/Scripts/GameFramework/Editor/GameFramework.Editor.asmdef",
+      "references": [
+        "GameFram",
+        "GameFram"
+      ],
+      "editorOnly": true,
+      "excludePlatforms": [],
+      "autoReferenced": false
+    },
+    {
+      "name": "GameFramework.Runtime",
+      "path": "Assets/Scripts/GameFramework/Runtime/GameFramework.Runtime.asmdef",
+      "references": [
+        "GameFram",
+        "Unity.In",
+        "UnityEng"
+      ],
+      "editorOnly": false,
+      "excludePlatforms": [],
+      "autoReferenced": false
+    }
+  ],
+  "directories": [
+    {
+      "path": "Assets/Art",
+      "files": 3640
+    },
+    {
+      "path": "Assets/Scripts",
+      "files": 52
+    },
+    {
+      "path": "Assets/Settings",
+      "files": 4
+    },
+    {
+      "path": "Assets/Scenes",
+      "files": 2
+    },
+    {
+      "path": "Assets/Resources",
+      "files": 1
+    },
+    {
+      "path": "Assets/Audio",
+      "files": 0
+    },
+    {
+      "path": "Assets/Configs",
+      "files": 0
+    },
+    {
+      "path": "Assets/DSH_MCP_Test",
+      "files": 0
+    },
+    {
+      "path": "Assets/Lua",
+      "files": 0
+    },
+    {
+      "path": "Assets/Prefabs",
+      "files": 0
+    }
+  ],
+  "scenes": [
+    "Assets/Scenes/SampleScene.unity",
+    "Assets/Scenes/base.unity",
+    "Assets/Settings/Scenes/URP2DSceneTemplate.unity"
+  ],
+  "scripts": {
+    "count": 48,
+    "namespaces": [
+      [
+        "Reverie.Framework",
+        38
+      ],
+      [
+        "Reverie.Game",
+        10
+      ]
+    ]
+  },
+  "lessons": {
+    "confirmed": 0,
+    "pending": 0
+  },
+  "truncated": false
+}

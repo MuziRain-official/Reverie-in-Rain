@@ -15,11 +15,13 @@ namespace Reverie.Framework
     /// </summary>
     public class InputReader : Singleton<InputReader>
     {
-        private const string MoveAction = "Player/Move";
-        private const string JumpAction = "Player/Jump";
+        private const string MoveAction   = "Player/Move";
+        private const string JumpAction   = "Player/Jump";
+        private const string AttackAction = "Player/Attack";
 
         private InputAction _move;
         private InputAction _jump;
+        private InputAction _attack;
 
         // 锁定层数：多个系统可能同时锁输入（过场 + 暂停），全部解锁后才恢复
         private int _lockCount;
@@ -31,6 +33,9 @@ namespace Reverie.Framework
         // 跳跃不受锁影响：标题页要锁住移动，但仍要能按跳跃键开始游戏
         public bool JumpPressed => _jump.WasPressedThisFrame();
         public bool JumpHeld => _jump.IsPressed();
+
+        // 攻击受锁影响：过场 / 暂停时不该打出刀
+        public bool AttackPressed => !Locked && _attack.WasPressedThisFrame();
 
         public void Lock() => _lockCount++;
         public void Unlock() => _lockCount = Mathf.Max(0, _lockCount - 1);
@@ -44,22 +49,25 @@ namespace Reverie.Framework
                 return;
             }
 
-            _move = asset.FindAction(MoveAction, throwIfNotFound: false);
-            _jump = asset.FindAction(JumpAction, throwIfNotFound: false);
-            if (_move == null || _jump == null)
+            _move   = asset.FindAction(MoveAction, throwIfNotFound: false);
+            _jump   = asset.FindAction(JumpAction, throwIfNotFound: false);
+            _attack = asset.FindAction(AttackAction, throwIfNotFound: false);
+            if (_move == null || _jump == null || _attack == null)
             {
-                Log.Error($"Input Actions 缺少动作 {MoveAction} 或 {JumpAction}", LogChannel.Core);
+                Log.Error($"Input Actions 缺少动作 {MoveAction} / {JumpAction} / {AttackAction}", LogChannel.Core);
                 return;
             }
 
             _move.Enable();
             _jump.Enable();
+            _attack.Enable();
         }
 
         protected override void OnRelease()
         {
             _move?.Disable();
             _jump?.Disable();
+            _attack?.Disable();
         }
     }
 }
