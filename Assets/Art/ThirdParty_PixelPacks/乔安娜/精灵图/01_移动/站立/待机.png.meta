@@ -118,10 +118,10 @@ TextureImporter:
       name: "\u5F85\u673A_0"
       rect:
         serializedVersion: 2
-        x: 0
+        x: 17
         y: 11
-        width: 64
-        height: 53
+        width: 32
+        height: 42
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -140,10 +140,10 @@ TextureImporter:
       name: "\u5F85\u673A_1"
       rect:
         serializedVersion: 2
-        x: 66
+        x: 81
         y: 11
-        width: 62
-        height: 53
+        width: 32
+        height: 42
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -162,10 +162,10 @@ TextureImporter:
       name: "\u5F85\u673A_2"
       rect:
         serializedVersion: 2
-        x: 130
+        x: 146
         y: 11
-        width: 62
-        height: 53
+        width: 30
+        height: 42
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -184,10 +184,10 @@ TextureImporter:
       name: "\u5F85\u673A_3"
       rect:
         serializedVersion: 2
-        x: 194
+        x: 210
         y: 11
-        width: 62
-        height: 53
+        width: 30
+        height: 43
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -206,10 +206,10 @@ TextureImporter:
       name: "\u5F85\u673A_4"
       rect:
         serializedVersion: 2
-        x: 257
+        x: 274
         y: 11
-        width: 63
-        height: 53
+        width: 30
+        height: 43
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -228,10 +228,10 @@ TextureImporter:
       name: "\u5F85\u673A_5"
       rect:
         serializedVersion: 2
-        x: 322
+        x: 337
         y: 11
-        width: 62
-        height: 53
+        width: 32
+        height: 43
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -258,14 +258,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Idle_0: 4723107735738678597
-      Idle_1: -7385789195546760866
-      Idle_2: 3234629978573100161
-      Idle_3: 6373048116405451881
-      Idle_4: 7264182050183361747
-      Idle_5: -2834552850196481573
       "\u5F85\u673A_0": 4723107735738678597
       "\u5F85\u673A_1": -7385789195546760866
       "\u5F85\u673A_2": 3234629978573100161

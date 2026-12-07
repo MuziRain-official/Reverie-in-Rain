@@ -109,10 +109,10 @@ TextureImporter:
       name: "\u8D77\u8DD1_0"
       rect:
         serializedVersion: 2
-        x: 5
+        x: 19
         y: 11
-        width: 59
-        height: 53
+        width: 32
+        height: 42
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -131,10 +131,10 @@ TextureImporter:
       name: "\u8D77\u8DD1_1"
       rect:
         serializedVersion: 2
-        x: 66
+        x: 80
         y: 11
-        width: 62
-        height: 53
+        width: 35
+        height: 41
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,10 +153,10 @@ TextureImporter:
       name: "\u8D77\u8DD1_2"
       rect:
         serializedVersion: 2
-        x: 131
+        x: 145
         y: 11
-        width: 61
-        height: 53
+        width: 38
+        height: 39
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -183,11 +183,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      StartRun_0: 2377180992549090703
-      StartRun_1: 2659088747107829361
-      StartRun_2: -2830946453173655258
       "\u8D77\u8DD1_0": 2377180992549090703
       "\u8D77\u8DD1_1": 2659088747107829361
       "\u8D77\u8DD1_2": -2830946453173655258

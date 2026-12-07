@@ -399,9 +399,7 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: d5783737373baa14bbc3d05900b438a0, type: 2}
-    m_RemovedComponents:
-    - {fileID: 8560226782411573295, guid: 9a20cb67fe100cd499a670ae969ca687, type: 3}
-    - {fileID: 8480936820868359952, guid: 9a20cb67fe100cd499a670ae969ca687, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 509312478205361946, guid: 9a20cb67fe100cd499a670ae969ca687, type: 3}
@@ -502,7 +500,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.64, y: 0.64}
+  m_Size: {x: 0.31, y: 0.42}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

@@ -154,11 +154,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_0"
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 20
+        y: 10
+        width: 31
+        height: 42
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -176,11 +176,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_1"
       rect:
         serializedVersion: 2
-        x: 64
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 86
+        y: 9
+        width: 28
+        height: 45
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -198,11 +198,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_2"
       rect:
         serializedVersion: 2
-        x: 128
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 150
+        y: 12
+        width: 28
+        height: 42
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -220,11 +220,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_3"
       rect:
         serializedVersion: 2
-        x: 192
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 214
+        y: 12
+        width: 28
+        height: 42
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -242,11 +242,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_4"
       rect:
         serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 278
+        y: 12
+        width: 28
+        height: 42
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -264,11 +264,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_5"
       rect:
         serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 341
+        y: 11
+        width: 29
+        height: 43
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -286,11 +286,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_6"
       rect:
         serializedVersion: 2
-        x: 384
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 404
+        y: 11
+        width: 31
+        height: 44
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -308,11 +308,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_7"
       rect:
         serializedVersion: 2
-        x: 448
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 464
+        y: 11
+        width: 37
+        height: 44
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -330,11 +330,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_8"
       rect:
         serializedVersion: 2
-        x: 512
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 529
+        y: 11
+        width: 35
+        height: 45
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -352,11 +352,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_9"
       rect:
         serializedVersion: 2
-        x: 576
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 593
+        y: 11
+        width: 35
+        height: 45
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -374,11 +374,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_10"
       rect:
         serializedVersion: 2
-        x: 640
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 657
+        y: 11
+        width: 35
+        height: 44
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -396,11 +396,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_11"
       rect:
         serializedVersion: 2
-        x: 704
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 720
+        y: 7
+        width: 35
+        height: 43
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -418,11 +418,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_12"
       rect:
         serializedVersion: 2
-        x: 768
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 782
+        y: 10
+        width: 37
+        height: 39
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -440,11 +440,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_13"
       rect:
         serializedVersion: 2
-        x: 832
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 792
+        y: 7
+        width: 7
+        height: 6
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -462,11 +462,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_14"
       rect:
         serializedVersion: 2
-        x: 896
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 808
+        y: 7
+        width: 8
+        height: 6
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -484,11 +484,11 @@ TextureImporter:
       name: "\u8DF3\u8DC3\u4E0B\u843D_15"
       rect:
         serializedVersion: 2
-        x: 960
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 853
+        y: 7
+        width: 31
+        height: 44
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -502,11 +502,55 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: "\u8DF3\u8DC3\u4E0B\u843D_16"
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 7
+        width: 29
+        height: 46
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78a7b8265c5c043458281c1b4209c7ea
+      internalID: 2009614339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u8DF3\u8DC3\u4E0B\u843D_17"
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 7
+        width: 30
+        height: 46
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6f3852ecf5220f4b968709c60033fdc
+      internalID: -1448727046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0d001aaa4b5fb6748952e5c5d2108b9e
     internalID: 0
     vertices: []
     indices: 
@@ -514,26 +558,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      JumpAndFall_0: 4784498315559283304
-      JumpAndFall_1: -1357740642006586292
-      JumpAndFall_10: 7502368047831359811
-      JumpAndFall_11: -5398237498261158355
-      JumpAndFall_12: -3693525128120592755
-      JumpAndFall_13: 6324457916715108031
-      JumpAndFall_14: -61902044492878471
-      JumpAndFall_15: 3713727977461766637
-      JumpAndFall_16: -2942574584131232962
-      JumpAndFall_17: -4035052794564875469
-      JumpAndFall_2: 7191516350151104309
-      JumpAndFall_3: -6438160590570521760
-      JumpAndFall_4: -2712212419259784773
-      JumpAndFall_5: 6799614522481008934
-      JumpAndFall_6: 6140982816779834563
-      JumpAndFall_7: -3931059002749086933
-      JumpAndFall_8: 1265173526941772050
-      JumpAndFall_9: 233156841394545090
       "\u8DF3\u8DC3\u4E0B\u843D_0": 4784498315559283304
       "\u8DF3\u8DC3\u4E0B\u843D_1": -1357740642006586292
       "\u8DF3\u8DC3\u4E0B\u843D_10": 7502368047831359811
@@ -542,6 +570,8 @@ TextureImporter:
       "\u8DF3\u8DC3\u4E0B\u843D_13": 6324457916715108031
       "\u8DF3\u8DC3\u4E0B\u843D_14": -61902044492878471
       "\u8DF3\u8DC3\u4E0B\u843D_15": 3713727977461766637
+      "\u8DF3\u8DC3\u4E0B\u843D_16": 2009614339
+      "\u8DF3\u8DC3\u4E0B\u843D_17": -1448727046
       "\u8DF3\u8DC3\u4E0B\u843D_2": 7191516350151104309
       "\u8DF3\u8DC3\u4E0B\u843D_3": -6438160590570521760
       "\u8DF3\u8DC3\u4E0B\u843D_4": -2712212419259784773
