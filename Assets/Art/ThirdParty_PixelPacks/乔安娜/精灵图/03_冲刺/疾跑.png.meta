@@ -124,11 +124,11 @@ TextureImporter:
       name: "\u75BE\u8DD1_0"
       rect:
         serializedVersion: 2
-        x: 0
+        x: 5
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        width: 60
+        height: 36
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -146,12 +146,12 @@ TextureImporter:
       name: "\u75BE\u8DD1_1"
       rect:
         serializedVersion: 2
-        x: 64
+        x: 67
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0}
+        width: 56
+        height: 35
+      alignment: 9
+      pivot: {x: 0.59, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -168,11 +168,11 @@ TextureImporter:
       name: "\u75BE\u8DD1_2"
       rect:
         serializedVersion: 2
-        x: 128
+        x: 130
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        width: 67
+        height: 35
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -190,11 +190,11 @@ TextureImporter:
       name: "\u75BE\u8DD1_3"
       rect:
         serializedVersion: 2
-        x: 192
+        x: 198
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        width: 50
+        height: 33
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -212,11 +212,11 @@ TextureImporter:
       name: "\u75BE\u8DD1_4"
       rect:
         serializedVersion: 2
-        x: 256
+        x: 264
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        width: 59
+        height: 35
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -234,11 +234,11 @@ TextureImporter:
       name: "\u75BE\u8DD1_5"
       rect:
         serializedVersion: 2
-        x: 320
+        x: 326
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        width: 60
+        height: 35
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -256,11 +256,11 @@ TextureImporter:
       name: "\u75BE\u8DD1_6"
       rect:
         serializedVersion: 2
-        x: 384
+        x: 388
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        width: 62
+        height: 34
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -278,11 +278,11 @@ TextureImporter:
       name: "\u75BE\u8DD1_7"
       rect:
         serializedVersion: 2
-        x: 448
+        x: 450
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        width: 53
+        height: 32
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -300,7 +300,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fa96537ef73756349bf9b7287558b884
     internalID: 0
     vertices: []
     indices: 
@@ -308,16 +308,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Sprint_0: -7703584424226310029
-      Sprint_1: -9102539629598265650
-      Sprint_2: -6858568464912003800
-      Sprint_3: 6017848573569685862
-      Sprint_4: 4314031480865302091
-      Sprint_5: 1340682475711366111
-      Sprint_6: 3841573269253113524
-      Sprint_7: 830618508929693542
       "\u75BE\u8DD1_0": -7703584424226310029
       "\u75BE\u8DD1_1": -9102539629598265650
       "\u75BE\u8DD1_2": -6858568464912003800

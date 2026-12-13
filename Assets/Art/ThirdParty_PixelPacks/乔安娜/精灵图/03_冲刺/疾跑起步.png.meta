@@ -118,11 +118,11 @@ TextureImporter:
       name: "\u75BE\u8DD1\u8D77\u6B65_0"
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 15
+        y: 1
+        width: 37
+        height: 41
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -140,11 +140,11 @@ TextureImporter:
       name: "\u75BE\u8DD1\u8D77\u6B65_1"
       rect:
         serializedVersion: 2
-        x: 64
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 72
+        y: 1
+        width: 54
+        height: 31
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -162,11 +162,11 @@ TextureImporter:
       name: "\u75BE\u8DD1\u8D77\u6B65_2"
       rect:
         serializedVersion: 2
-        x: 128
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 138
+        y: 1
+        width: 57
+        height: 30
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -184,11 +184,11 @@ TextureImporter:
       name: "\u75BE\u8DD1\u8D77\u6B65_3"
       rect:
         serializedVersion: 2
-        x: 192
-        y: 0
+        x: 195
+        y: 2
         width: 64
-        height: 64
-      alignment: 0
+        height: 25
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -206,12 +206,12 @@ TextureImporter:
       name: "\u75BE\u8DD1\u8D77\u6B65_4"
       rect:
         serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0}
+        x: 259
+        y: 2
+        width: 59
+        height: 30
+      alignment: 9
+      pivot: {x: 0.62, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -228,11 +228,11 @@ TextureImporter:
       name: "\u75BE\u8DD1\u8D77\u6B65_5"
       rect:
         serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 321
+        y: 1
+        width: 61
+        height: 34
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -250,7 +250,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 20e5a741ed80c6a4d96890c3f585de36
     internalID: 0
     vertices: []
     indices: 
@@ -258,14 +258,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      StartSprint_0: 8770564739920091159
-      StartSprint_1: 4544573411576938677
-      StartSprint_2: 6191691920836210298
-      StartSprint_3: 5732336212489625159
-      StartSprint_4: -2076242643600342298
-      StartSprint_5: 7843611971600382276
       "\u75BE\u8DD1\u8D77\u6B65_0": 8770564739920091159
       "\u75BE\u8DD1\u8D77\u6B65_1": 4544573411576938677
       "\u75BE\u8DD1\u8D77\u6B65_2": 6191691920836210298

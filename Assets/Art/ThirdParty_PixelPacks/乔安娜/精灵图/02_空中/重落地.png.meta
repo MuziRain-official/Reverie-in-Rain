@@ -136,11 +136,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_0"
       rect:
         serializedVersion: 2
-        x: 0
+        x: 4
         y: 0
-        width: 72
-        height: 64
-      alignment: 0
+        width: 70
+        height: 30
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -158,11 +158,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_1"
       rect:
         serializedVersion: 2
-        x: 72
+        x: 75
         y: 0
         width: 72
-        height: 64
-      alignment: 0
+        height: 29
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -177,36 +177,14 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\u91CD\u843D\u5730_2"
-      rect:
-        serializedVersion: 2
-        x: 144
-        y: 0
-        width: 72
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 550d5d38fb405ef80800000000000000
-      internalID: -8078045136022024107
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: "\u91CD\u843D\u5730_3"
       rect:
         serializedVersion: 2
-        x: 216
+        x: 147
         y: 0
         width: 72
-        height: 64
-      alignment: 0
+        height: 28
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -224,11 +202,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_4"
       rect:
         serializedVersion: 2
-        x: 288
+        x: 219
         y: 0
         width: 72
-        height: 64
-      alignment: 0
+        height: 28
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -246,11 +224,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_5"
       rect:
         serializedVersion: 2
-        x: 360
+        x: 291
         y: 0
         width: 72
-        height: 64
-      alignment: 0
+        height: 28
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -268,11 +246,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_6"
       rect:
         serializedVersion: 2
-        x: 432
+        x: 363
         y: 0
         width: 72
-        height: 64
-      alignment: 0
+        height: 28
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -290,11 +268,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_7"
       rect:
         serializedVersion: 2
-        x: 504
-        y: 0
-        width: 72
-        height: 64
-      alignment: 0
+        x: 444
+        y: 1
+        width: 54
+        height: 32
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -312,11 +290,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_8"
       rect:
         serializedVersion: 2
-        x: 576
+        x: 524
         y: 0
-        width: 72
-        height: 64
-      alignment: 0
+        width: 34
+        height: 42
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -334,11 +312,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_9"
       rect:
         serializedVersion: 2
-        x: 648
-        y: 0
-        width: 72
-        height: 64
-      alignment: 0
+        x: 598
+        y: 1
+        width: 30
+        height: 43
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -356,11 +334,11 @@ TextureImporter:
       name: "\u91CD\u843D\u5730_10"
       rect:
         serializedVersion: 2
-        x: 720
-        y: 0
-        width: 72
-        height: 64
-      alignment: 0
+        x: 669
+        y: 1
+        width: 32
+        height: 43
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -374,11 +352,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: "\u91CD\u843D\u5730_11"
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 1
+        width: 32
+        height: 42
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3086653b34c5f247920ffedfd42ee5b
+      internalID: -308565517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: aed42195f16f90c448d5ac724abd8d60
     internalID: 0
     vertices: []
     indices: 
@@ -386,23 +386,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      HeavyLand_0: -786619417884067662
-      HeavyLand_1: -7317571471258044497
-      HeavyLand_10: 6350810029671082006
-      HeavyLand_11: -4137245752641570945
-      HeavyLand_2: -8078045136022024107
-      HeavyLand_3: 8880237803406260975
-      HeavyLand_4: 7840826070692299430
-      HeavyLand_5: -503083638328622342
-      HeavyLand_6: -7520333602975635713
-      HeavyLand_7: -3039320390524204702
-      HeavyLand_8: 6723211780669158777
-      HeavyLand_9: -6577296654745192318
       "\u91CD\u843D\u5730_0": -786619417884067662
       "\u91CD\u843D\u5730_1": -7317571471258044497
       "\u91CD\u843D\u5730_10": 6350810029671082006
+      "\u91CD\u843D\u5730_11": -308565517
       "\u91CD\u843D\u5730_2": -8078045136022024107
       "\u91CD\u843D\u5730_3": 8880237803406260975
       "\u91CD\u843D\u5730_4": 7840826070692299430

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Light_3
   m_EditorClassIdentifier: Game::Reverie.Game.AttackDefinition
   stateName: Light_3
+  animSpeed: 1
   duration: 1.25
   cancelTime: 0.75
   inputBuffer: 0.15

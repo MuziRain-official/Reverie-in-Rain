@@ -109,11 +109,11 @@ TextureImporter:
       name: "\u51B2\u523A\u4E0B\u843D_0"
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 25
+        y: 17
+        width: 31
+        height: 33
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -131,11 +131,11 @@ TextureImporter:
       name: "\u51B2\u523A\u4E0B\u843D_1"
       rect:
         serializedVersion: 2
-        x: 64
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 89
+        y: 17
+        width: 31
+        height: 33
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -153,11 +153,11 @@ TextureImporter:
       name: "\u51B2\u523A\u4E0B\u843D_2"
       rect:
         serializedVersion: 2
-        x: 128
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
+        x: 153
+        y: 17
+        width: 31
+        height: 33
+      alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -175,7 +175,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 21de95f9499b1204893b993f3f391499
     internalID: 0
     vertices: []
     indices: 
@@ -183,11 +183,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      DashFall_0: 4013705328860875322
-      DashFall_1: 6695994609271754041
-      DashFall_2: 5340500671222459755
       "\u51B2\u523A\u4E0B\u843D_0": 4013705328860875322
       "\u51B2\u523A\u4E0B\u843D_1": 6695994609271754041
       "\u51B2\u523A\u4E0B\u843D_2": 5340500671222459755
