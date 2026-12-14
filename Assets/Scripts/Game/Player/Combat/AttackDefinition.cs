@@ -13,9 +13,8 @@ namespace Reverie.Game
     }
 
     /// <summary>
-    /// 攻击入口：同一个 Attack 状态，从不同前导状态进入时第一招不同。
-    /// 前导状态在 ChangeState(Attack) 之前写入 PlayerContext.AttackEntry，
-    /// AttackState.OnEnter 消费后立即复位为 Ground。
+    /// 攻击入口：相同战斗行为从不同运动阶段进入时选择不同的首招。
+    /// 触发方在进入战斗行为前写入 PlayerContext.PendingAttackEntry，战斗状态进入时消费并复位为 Ground。
     /// </summary>
     public enum AttackEntry
     {

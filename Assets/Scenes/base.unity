@@ -900,7 +900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Reverie.Game.PlayerController
   anim: {fileID: 457516668}
   rb: {fileID: 981101550}
-  move: {fileID: 11400000, guid: e699624edbace5142a16f69a3721ee33, type: 2}
+  config: {fileID: 11400000, guid: 0620655e92958224386841fa5eeb7409, type: 2}
 --- !u!50 &981101550
 Rigidbody2D:
   serializedVersion: 5

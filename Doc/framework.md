@@ -65,7 +65,7 @@
 
 * `FsmBase<TState>` 泛型状态机：子类定义状态枚举，构造函数里 `Register` 各状态的进入/更新/退出回调。
 * 提供 `Start` / `Update` / `ChangeState` / `Is`，切换时先退旧再进新，并触发 `OnStateChanged` 钩子。
-* ⬜ 层次状态机（处理「移动中可攻击」这类父子状态）。
+* 框架只提供单层状态机，不内置层次状态机。需要分层或正交行为时，由业务层组合多个独立状态机：玩家状态机把控制、运动、行为拆成三个并行状态机，由 `PlayerController` 统一驱动，详见 [player-state-machine.md](player-state-machine.md)。
 
 #### 计时器（Timer）✅
 
@@ -147,10 +147,11 @@
 对 project-wide Input Actions 的薄封装，业务只读逻辑动作。
 
 * 底层用 `Assets/InputSystem\_Actions.inputactions`（Player 表已配好 Move / Jump / Attack / Interact / Crouch / Sprint），键鼠与手柄绑定由 Input System 负责。
-* `InputReader.Instance` 提供 `MoveAxis`、`JumpPressed`、`JumpHeld`。
+* `InputReader.Instance` 提供 `MoveAxis`、`JumpPressed` / `JumpHeld`、`AttackPressed`、`SprintPressed` / `SprintHeld`、`CrouchPressed` / `CrouchHeld`。
 * `Lock()` / `Unlock()` 控制输入屏蔽，按层数计数，所有使用方解锁后才恢复。
 * 类名用 `InputReader` 避免与 `UnityEngine.Input` 冲突。
-* ⬜ 输入缓冲（input buffer）、按键重映射与配置持久化。
+* ✅ 输入缓冲由业务层 `PlayerInput` / `InputBuffer` 实现：采样时把离散按键带时间戳记录，动作启动时按窗口消费；框架只负责原始输入读取。
+* ⬜ 按键重映射与配置持久化。
 
 #### 音频（Audio）⬜
 
@@ -194,24 +195,27 @@
 * 血量、交互、受伤等能力由子类和接口各自实现，不放进基类——避免初学者被一个万能基类绑住。
 * ⬜ 待补：与对象池联动的取出 / 放回复位、按 owner 自动订阅退订、`EntityComponent` 组件接口（普通组件 + 接口约束，非 ECS）。Player / Enemy / NPC 属业务层，继承 Entity。
 
-#### 房间（Room）⬜
+#### 房间（Room）✅
 
-* 房间数据描述：ID、场景、包围盒、门、敌人、存档点、相机边界。
-* 负责房间加载 / 卸载、玩家从哪扇门进入、落点与朝向、相机边界切换。
-* 切换时配合过场（淡入淡出、冻结输入）。
-* 对外提供当前房间、已探索房间与连通关系，供地图与存档使用。
+* `RoomConfig`（Core）描述房间：ID、`RootName`、包围盒、门及其落点与朝向。
+* `Room.Instance.Init(RoomConfig[])` 登记房间；`Enter(roomId, doorId, onDone)` 切换当前房间：按 `doorId` 找到目标门计算 `SpawnPosition` / `SpawnFacing`，开关场景 `Rooms` 节点下对应 `RootName` 子物体，更新 `Boundary` 与 `Current` / `CurrentId`，完成后回调。
+* 同一张地图内只做显隐，不卸载重建；房间 `id` 不存在、内容物体缺失时记录日志并保持原状态。
+* 对外提供 `Current`、`CurrentId`、`Boundary`、`SpawnPosition`、`SpawnFacing`、`IsSwitching`；房间切换的过场、黑屏与敌人刷新由业务层处理。
 
-#### 相机（Camera）⬜
+#### 相机（Camera）✅
 
-* 跟随平滑、房间边界约束、镜头过渡、锁定战斗区域（Boss 房锁镜头）。
-* 进入房间时切换相机边界。
-* 震屏由事件中心驱动，业务不直接操作相机。
+* `CameraController`（`MonoSingleton`）在 `LateUpdate` 跟随 `Target` 并按房间边界约束相机中心；平滑参数 `SmoothTime`。
+* `SetTarget(Transform)`、`SetBoundary(Rect)`（宽或高为 0 表示不限制）、`Snap()`（立即归位，进房间 / 读档时用）。
+* 自动接管场景主相机或已有相机；没有相机时自动创建子物体并挂 `Camera`，设置为正交投影。
+* 房间比视野还小时取边界中点，避免相机来回抖动。
+* ⬜ 震屏、镜头过渡动画、Boss 房锁定区域。
 
-#### 游戏流程（GameFlow）⬜
+#### 游戏流程（GameFlow）✅
 
-* 流程：Boot → Logo → 标题 → 主菜单 → 选档 → 载入 → 游玩 → 暂停 → 结算。
-* 负责场景 / 流程的顶层调度与切换，由全局入口装配后启动。
-* 与房间互补：房间管地图单元，流程管应用状态。
+* 内部状态机管理五个应用阶段：`Boot → Title → Loading → Playing ⇄ Paused`，`BackToTitle()` 可从游玩 / 暂停 / 载入回到标题。
+* 对外接口：`StartGame()`、`Pause()`、`Resume()`、`BackToTitle()`、`Is(state)`；当前状态通过 `Current` 读取。
+* 进入标题、载入、暂停时锁定输入，进入游玩时解锁并广播 `flow.resume`；暂停广播 `flow.pause`；流程变化广播 `flow.stateChanged`。
+* 当前骨架版：`Boot` 临时直接进入 `Playing` 方便调试；`Loading` 重新加载当前地图后进入游玩；标题页按跳跃键调用 `StartGame()`；暂停键与菜单按钮由后续 UI 接入。
 
 ## 4\. 模块关系与启动顺序
 
@@ -224,9 +228,9 @@
 → 输入 → 音频 → UI → 存档 → 场景 → 实体 → 房间 → 相机 → 游戏流程
 ```
 
-关闭时逆序释放。当前 `GameEntry` 已注册：日志 → 事件中心 → 计时器 → 全局数据 → 配置 → 输入 → UI。
+关闭时逆序释放。当前 `GameEntry` 已注册：日志 → 事件中心 → 计时器 → 全局数据 → 配置 → 输入 → UI → 房间 → 流程。
 
-资源、对象池、场景三个模块继承 `MonoSingleton<T>`，不进 `GameEntry` 的注册列表，而是在第一次访问 `Xxx.Instance` 时自动创建并 `OnInit`，随对象销毁`OnRelease`——这是刻意的分工：`Singleton<T>`（纯 C#）由入口统一装配，`MonoSingleton<T>`（挂 GameObject）按需出现。它们的静态引用仍由 `GameEntry.ResetSingletons()` 在会话开始时复位。
+资源、对象池、场景、相机四个模块继承 `MonoSingleton<T>`，不进 `GameEntry` 的注册列表，而是在第一次访问 `Xxx.Instance` 时自动创建并 `OnInit`，随对象销毁`OnRelease`——这是刻意的分工：`Singleton<T>`（纯 C#）由入口统一装配，`MonoSingleton<T>`（挂 GameObject）按需出现。它们的静态引用仍由 `GameEntry.ResetSingletons()` 在会话开始时复位。
 
 ## 5\. 项目文件结构
 
@@ -243,6 +247,7 @@ Assets/
 │   │   │   ├── Timer/                # 计时器
 │   │   │   ├── GameContext/          # 全局数据
 │   │   │   ├── Config/               # 配置（解析与查询）
+│   │   │   ├── Room/                 # 房间数据 RoomConfig
 │   │   │   └── Localization/         # 本地化
 │   │   ├── Runtime/                  # ── 程序集 GameFramework.Runtime ──
 │   │   │   ├── Singleton/            # MonoBehaviour 单例基类
@@ -264,12 +269,15 @@ Assets/
 │   │   └── Editor/                   # ── 程序集 GameFramework.Editor（仅编辑器）──
 │   └── Game/                         # 业务层 ── 程序集 Game ──
 │       ├── GameKeys.cs               # 全局数据 key 常量
-│       ├── Player/                   # 玩家
-│       ├── Enemy/                    # 敌人
-│       ├── Combat/                   # 战斗
-│       ├── Map/                      # 地图
-│       ├── Progression/              # 成长
-│       └── Narrative/                # 叙事
+│       └── Player/                   # 玩家
+│           ├── PlayerController.cs   # 入口：驱动三域状态机、接收外部请求、落地接触
+│           ├── PlayerConfig.cs       # 玩家配置 ScriptableObject
+│           ├── PlayerAnim.cs         # 动画状态名常量
+│           ├── Core/                 # 上下文、输入、缓冲、运动、动画、请求仲裁
+│           ├── Control/              # 控制层状态：正常/受击/眩晕/死亡
+│           ├── Locomotion/           # 运动层状态：地面/空中
+│           ├── Action/               # 行为层状态：空闲/战斗/冲刺/滑铲
+│           └── Combat/               # 招式定义、运行器、招式表
 ├── Art/                              # 内容层：美术
 ├── Audio/                            # 内容层：音频资源
 ├── Prefabs/                          # 内容层：预制体
@@ -300,21 +308,24 @@ Game ──► GameFramework.Runtime ──► GameFramework.Core ──► Unit
 
 ## 7\. 当前进度
 
-已实现 13 个模块：
+已实现 16 个模块：
 
 * **基础层**：单例、日志与工具、事件中心、状态机、计时器
 * **数据层**：全局数据、配置
 * **资源层**：资源（Resources）、对象池
 * **服务层**：输入、UI、场景
-* **玩法层**：实体
+* **玩法层**：实体、房间、相机、游戏流程
 
 装配层：`IModule` 统一生命周期、`GameEntry` 单列表注册与逐帧驱动、`GameEntry.ResetSingletons()` 会话开始时显式复位各单例的静态字段。`GameEntry` 在 `Bootstrap`（`BeforeSceneLoad`）里先复位再创建入口，保证每次进入播放模式都从干净状态开始；`Update` 与 `Release` 对单个模块做了异常隔离，一个模块出错不会中断其余模块。
 
 进行中 / 待办：
 
-* \[ ] P0 剩余：房间、相机、游戏流程
 * \[ ] P1：音频、存档、本地化
 * \[ ] P2：热更
 * \[ ] `GameFramework.Core.Tests` EditMode 单测
 * \[ ] 接入业务层验证
 
+## 8\. 相关文档
+
+* [玩家状态机](player-state-machine.md)：控制 / 运动 / 行为三域架构、状态表、输入缓冲、运动通道、动画仲裁、招式与配置。
+* [Light 招式片段规格](tools/build_light_clips.md)：Light_1 ~ Light_4 动画片段重建说明。

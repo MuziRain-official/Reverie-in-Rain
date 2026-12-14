@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 772656aa0b2787f4184f80820685c92d, type: 3}
+  m_Name: PlayerConfig
+  m_EditorClassIdentifier: Game::Reverie.Game.PlayerConfig
+  Move:
+    RunSpeed: 6
+    SprintSpeed: 9
+    RunStartTime: 0.25
+    RunStopTime: 0.25
+    SprintStopTime: 0.583
+    StopRunAnimSpeed: 1.5
+  Jump:
+    JumpVelocity: 10
+  Physics:
+    Gravity: -24
+    MaxFallSpeed: -18
+  Air:
+    ApexFallTime: 0.25
+    HeavyLandFallTime: 0.52
+    LandDuration: 0.25
+    HeavyLandDuration: 0.833
+    DashLandDuration: 1.083
+  Dash:
+    Speed: 12
+    Duration: 0.5
+    CancelTime: 0.25
+  Slide:
+    Speed: 8
+    Duration: 0.833
+    CancelTime: 0.5
+  Crouch:
+    EnterTime: 0.333
+    ExitTime: 0.417
+  Control:
+    HurtStunTime: 0.25
+    StunTime: 0.5
+    InvincibilityTime: 0.5

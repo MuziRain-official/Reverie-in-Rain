@@ -3,69 +3,140 @@ using UnityEngine;
 
 namespace Reverie.Game
 {
+    /// <summary>
+    /// 玩家入口组件：创建上下文与三域状态机，按固定顺序驱动采样、仲裁、控制、运动、行为与动画。
+    /// 同时接收外部控制请求（受击、眩晕、死亡）并提供碰撞落地信息。
+    /// </summary>
     public class PlayerController : MonoBehaviour
     {
-        [SerializeField] private Animator    anim;
+        [SerializeField] private Animator anim;
         [SerializeField] private Rigidbody2D rb;
-        [SerializeField] private PlayerMovementConfig move; // 手感参数：Inspector 上直接展开调（移速/跳跃/冲刺/滑铲/重力…）
+        [SerializeField] private PlayerConfig config;
 
-        private PlayerStateMachine _fsm;
-        private PlayerContext      _ctx;
+        private PlayerContext _ctx;
 
         void Awake()
         {
-            // 不做重力：移动/跳跃速度全由状态机代码控制；碰撞体只负责落地接触判断
-            // 注意：不能开 Continuous——CCD 会无视单向平台（PlatformEffector2D）直接穿过；
-            // 下落最快 -18，Discrete 每步 0.36m < 平台厚度 1，不会穿透
-            if (rb != null)
-            {
-                rb.gravityScale   = 0f;
-                rb.freezeRotation = true;
-                rb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
-            }
-
-            // 手感参数：优先用 Inspector 上挂的资产；没挂则回退 Resources 默认资产，再缺用代码默认值兜底
-            if (move == null)
-                move = Resources.Load<PlayerMovementConfig>("Configs/PlayerMovement");
-            if (move == null)
-            {
-                Debug.LogError("缺少 PlayerMovementConfig（Inspector 未挂且 Resources 无默认资产），用代码默认值兜底");
-                move = ScriptableObject.CreateInstance<PlayerMovementConfig>();
-            }
-
-            _ctx = new PlayerContext
-            {
-                Transform = transform,
-                Rb        = rb,
-                Anim      = anim,
-                Input     = InputReader.Instance,
-                Move      = move,
-            };
-
-            _fsm = new PlayerStateMachine(_ctx);
+            ConfigureRigidbody();
+            config = ResolveConfig();
+            _ctx = BuildContext(config);
         }
 
         void Start()
         {
-            _fsm.Start(PlayerStateId.Ground);
+            _ctx.Control.Start(ControlStateId.Normal);
+            _ctx.Input.Enabled = _ctx.Control.InputEnabled;
+            _ctx.Input.Sample();
+            _ctx.Locomotion.Start(LocomotionStateId.Grounded);
+            _ctx.Action.Start(ActionStateId.None);
         }
 
         void Update()
         {
-            _fsm.Update();
+            float dt = Time.deltaTime;
+
+            _ctx.Control.Update();
+            _ctx.Control.TickInvincibility(dt);
+            _ctx.Arbiter.Process();
+
+            _ctx.Input.Enabled = _ctx.Control.InputEnabled;
+            _ctx.Input.Sample();
+
+            _ctx.Locomotion.Update();
+            _ctx.Action.Update();
+
+            _ctx.Motor.Tick(dt);
+            _ctx.Animation.Tick();
         }
 
-        // —— 落地接触判断：碰撞体与「脚下表面」（接触法线朝上）接触即视为在地面 ——
+        // —— 外部控制接口 ——
+
+        /// <summary>提交受击请求：进入受击状态并携带击退速度。</summary>
+        public void TakeHit(Vector2 knockback)
+        {
+            _ctx?.Arbiter.Submit(PlayerRequestType.Hurt, knockback);
+        }
+
+        /// <summary>提交眩晕请求。</summary>
+        public void Stun()
+        {
+            _ctx?.Arbiter.Submit(PlayerRequestType.Stun);
+        }
+
+        /// <summary>提交死亡请求。</summary>
+        public void Kill()
+        {
+            _ctx?.Arbiter.Submit(PlayerRequestType.Death);
+        }
+
+        // —— 落地接触判断：碰撞体与脚下表面接触即视为在地面 ——
+
         void OnCollisionEnter2D(Collision2D collision) { SetGrounded(collision); }
-        void OnCollisionStay2D(Collision2D collision)  { SetGrounded(collision); }
-        void OnCollisionExit2D(Collision2D collision)  { _ctx.Grounded = false; } // 分离即清空；若仍踩着其它面，Stay 会立刻置回
+        void OnCollisionStay2D(Collision2D collision) { SetGrounded(collision); }
+
+        void OnCollisionExit2D(Collision2D collision)
+        {
+            if (_ctx != null)
+                _ctx.Grounded = false;
+        }
 
         void SetGrounded(Collision2D collision)
         {
+            if (_ctx == null) return;
+
             foreach (var contact in collision.contacts)
             {
-                if (contact.normal.y > 0.3f) { _ctx.Grounded = true; return; }
+                if (contact.normal.y > 0.3f)
+                {
+                    _ctx.Grounded = true;
+                    return;
+                }
             }
+        }
+
+        private void ConfigureRigidbody()
+        {
+            if (rb == null) return;
+
+            // 垂直运动由状态与 PlayerMotor 控制；碰撞体只负责落地接触。
+            // 离散检测避免 CCD 忽略单向平台，最大下落速度下每步位移小于平台厚度。
+            rb.gravityScale = 0f;
+            rb.freezeRotation = true;
+            rb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
+        }
+
+        private PlayerConfig ResolveConfig()
+        {
+            if (config != null) return config;
+
+            config = Resources.Load<PlayerConfig>("Configs/PlayerConfig");
+            if (config != null) return config;
+
+            Debug.LogError("缺少 PlayerConfig（Inspector 未引用且 Resources 无默认资产），使用代码默认值兜底。");
+            return ScriptableObject.CreateInstance<PlayerConfig>();
+        }
+
+        private PlayerContext BuildContext(PlayerConfig resolvedConfig)
+        {
+            var ctx = new PlayerContext
+            {
+                Transform = transform,
+                Rb = rb,
+                Anim = anim,
+                Config = resolvedConfig,
+            };
+
+            ctx.InputBuffer = new InputBuffer();
+            ctx.Input = new PlayerInput(InputReader.Instance, ctx.InputBuffer);
+            ctx.Motor = new PlayerMotor(ctx);
+            ctx.Animation = new PlayerAnimationDriver(anim);
+            ctx.Arbiter = new PlayerRequestArbiter(ctx);
+            ctx.AttackRunner = new AttackRunner(ctx);
+            ctx.Locomotion = new LocomotionStateMachine(ctx);
+            ctx.Action = new ActionStateMachine(ctx);
+            ctx.Control = new ControlStateMachine(ctx);
+
+            return ctx;
         }
     }
 }
