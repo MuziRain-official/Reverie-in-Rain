@@ -5,7 +5,7 @@ namespace Reverie.Game
     {
         Normal,
         Hurt,
-        Stunned,
+        Busy,
         Dead,
     }
 }

@@ -9,7 +9,7 @@
 
 ```text
 PlayerController
-├─ ControlStateMachine        控制层：Normal / Hurt / Stunned / Dead
+├─ ControlStateMachine        控制层：Normal / Hurt / Busy / Dead
 ├─ LocomotionStateMachine     运动层：Grounded / Airborne / Climb（占位）
 ├─ ActionStateMachine         行为层：None / Combat / Dash / Slide
 ├─ PlayerInput                输入视图（受控制层开关约束）
@@ -19,7 +19,7 @@ PlayerController
 └─ PlayerRequestArbiter       同帧控制请求仲裁
 ```
 
-* **控制层**决定玩家是否有操作权限以及是否处于无敌。进入 `Hurt` / `Stunned` / `Dead` 后屏蔽主动输入，并强制终止行为层动作；运动层继续处理重力、碰撞与落地。
+* **控制层**决定玩家是否有操作权限以及是否处于无敌。进入 `Hurt` / `Busy` / `Dead` 后屏蔽主动输入，并强制终止行为层动作；运动层继续处理重力、碰撞与落地。
 * **运动层**决定玩家在哪里、以什么基础方式移动：地面（站立 / 奔跑 / 疾跑 / 下蹲 / 落地）与空中（上升 / 顶点过渡 / 下落）。运动层不直接切换行为层。
 * **行为层**决定当前正在执行的主动动作：攻击、冲刺、滑铲。进入条件从运动层查询，动作结束后回到 `None`。
 * **服务对象**通过 `PlayerContext` 黑板共享，状态只依赖上下文，不直接持有 `PlayerController`。
@@ -30,7 +30,7 @@ PlayerController
 
 1. `Control.Update()`：推进控制层状态机。
 2. `Control.TickInvincibility(dt)`：推进无敌计时。
-3. `Arbiter.Process()`：结算同帧提交的控制请求（死亡 / 受击 / 眩晕）。
+3. `Arbiter.Process()`：结算同帧提交的控制请求（死亡 / 受击 / 受控）。
 4. `Input.Enabled = Control.InputEnabled`：控制层决定输入权限。
 5. `Input.Sample()`：采样输入快照，记录离散按键到 `InputBuffer`。
 6. `Locomotion.Update()`：更新运动层状态与基础动画提交。
@@ -60,7 +60,7 @@ Assets/Scripts/Game/Player/
 │   ├─ ControlStateId.cs
 │   ├─ NormalState.cs
 │   ├─ HurtState.cs
-│   ├─ StunnedState.cs
+│   ├─ BusyState.cs
 │   └─ DeadState.cs
 ├─ Locomotion/
 │   ├─ LocomotionStateMachine.cs
@@ -84,20 +84,20 @@ Assets/Scripts/Game/Player/
 
 ## 4. 控制层
 
-状态枚举：`ControlStateId` = `Normal` / `Hurt` / `Stunned` / `Dead`。
+状态枚举：`ControlStateId` = `Normal` / `Hurt` / `Busy` / `Dead`。
 
 |状态|进入条件|行为|退出|
 |-|-|-|-|
-|`Normal`|启动、受击/眩晕计时结束|`InputEnabled = true`|控制请求改变状态|
+|`Normal`|启动、受击计时结束、结束受控|`InputEnabled = true`|控制请求改变状态|
 |`Hurt`|`TakeHit(knockback)` 且不在无敌|授予无敌时间、强制终止行为层、写入并按硬直时间衰减击退外力|硬直时间结束回 `Normal`|
-|`Stunned`|`Stun()` 且不在无敌|强制终止行为层、按配置时长计时|计时结束回 `Normal`|
+|`Busy`|`EnterBusy()`（坐火休息、开宝箱、过场动画等外部流程）|强制终止行为层、屏蔽输入|外部调用 `ExitBusy()` 后回 `Normal`|
 |`Dead`|`Kill()`|强制终止行为层、清除外力、屏蔽输入|终态，不再接受其他请求|
 
 * `ControlStateMachine.InputEnabled` 仅在 `Normal` 时为 `true`。
 * `ControlStateMachine.IsInvincible` 由 `GrantInvincibility(seconds)` 设置，已有更长无敌时间时保持不变。
-* `PlayerController` 对外提供 `TakeHit(Vector2 knockback)`、`Stun()`、`Kill()`，通过 `PlayerRequestArbiter` 提交。
-* 控制请求优先级：`Death(0) > Hurt(1) > Stun(2)`。同一帧内高优先级请求覆盖低优先级请求；`Dead` 状态忽略后续请求；无敌期间忽略 `Hurt` 与 `Stun`。
-* 控制层当前不提交动画；后续补充受击 / 眩晕 / 死亡动画片段后，可通过 `PlayerAnimationDriver.SetControl(name)` 接入并清除。
+* `PlayerController` 对外提供 `TakeHit(Vector2 knockback)`、`EnterBusy()`、`ExitBusy()`、`Kill()`，进入类请求通过 `PlayerRequestArbiter` 提交。
+* 控制请求优先级：`Death(0) > Hurt(1) > Busy(2)`。同一帧内高优先级请求覆盖低优先级请求；`Dead` 状态忽略后续请求；无敌期间忽略 `Hurt`。
+* 控制层当前不提交动画；后续补充受击 / 受控 / 死亡动画片段后，可通过 `PlayerAnimationDriver.SetControl(name)` 接入并清除。
 
 ## 5. 运动层
 
@@ -228,7 +228,7 @@ Assets/Scripts/Game/Player/
 |`Dash`|`Speed`、`Duration`、`CancelTime`|
 |`Slide`|`Speed`、`Duration`、`CancelTime`|
 |`Crouch`|`EnterTime`、`ExitTime`|
-|`Control`|`HurtStunTime`、`StunTime`、`InvincibilityTime`|
+|`Control`|`HurtStunTime`、`InvincibilityTime`|
 
 ## 8. 核心服务
 
@@ -265,7 +265,7 @@ Assets/Scripts/Game/Player/
 ### 8.5 PlayerRequestArbiter
 
 * `Submit(PlayerRequestType type, Vector2 velocity = default, float duration = 0f)` 提交同帧控制请求。
-* 同一帧保留优先级最高的请求（`Death=0 < Hurt=1 < Stun=2`，数值越小优先级越高），`Process()` 交给 `Control.ApplyRequest`，处理完清空待处理请求。
+* 同一帧保留优先级最高的请求（`Death=0 < Hurt=1 < Busy=2`，数值越小优先级越高），`Process()` 交给 `Control.ApplyRequest`，处理完清空待处理请求。
 
 ## 9. 场景与资源接入
 
@@ -287,7 +287,7 @@ Assets/Scripts/Game/Player/
 
 ## 11. 当前范围
 
-* 已实现：控制层四状态、地面 / 空中运动、下蹲三段、起跑 / 停步过渡、落地三类型、普通与冲刺跳跃、攻击 / 冲刺 / 滑铲行为、攻击连段与输入缓冲、受击 / 眩晕 / 死亡的输入屏蔽与击退外力。
+* 已实现：控制层四状态、地面 / 空中运动、下蹲三段、起跑 / 停步过渡、落地三类型、普通与冲刺跳跃、攻击 / 冲刺 / 滑铲行为、攻击连段与输入缓冲、受击 / 受控 / 死亡的输入屏蔽与击退外力。
 * 占位未实现：`Climb`、`Roll`、`Interaction` 状态；`AttackEntry.Air` 与空中攻击；`AttackInput.Heavy` / `Skill`。
-* 说明：控制层目前没有受击 / 眩晕 / 死亡动画片段，不覆盖动画；`PlayerAnimationDriver.SetControl` 已预留接口。
+* 说明：控制层目前没有受击 / 受控 / 死亡动画片段，不覆盖动画；`PlayerAnimationDriver.SetControl` 已预留接口。
 * 空中水平移动为直接设置速度，无独立加减速参数；`Dash` 与 `Slide` 的取消窗口与后摇衰减均由各自状态处理，不进入运动层。

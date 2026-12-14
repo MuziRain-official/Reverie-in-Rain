@@ -274,7 +274,7 @@ Assets/
 │           ├── PlayerConfig.cs       # 玩家配置 ScriptableObject
 │           ├── PlayerAnim.cs         # 动画状态名常量
 │           ├── Core/                 # 上下文、输入、缓冲、运动、动画、请求仲裁
-│           ├── Control/              # 控制层状态：正常/受击/眩晕/死亡
+│           ├── Control/              # 控制层状态：正常/受击/受控/死亡
 │           ├── Locomotion/           # 运动层状态：地面/空中
 │           ├── Action/               # 行为层状态：空闲/战斗/冲刺/滑铲
 │           └── Combat/               # 招式定义、运行器、招式表

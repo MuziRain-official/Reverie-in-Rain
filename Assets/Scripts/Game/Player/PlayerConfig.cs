@@ -99,12 +99,11 @@ namespace Reverie.Game
             public float ExitTime = 0.417f;       // 起身退出时长
         }
 
-        /// <summary>控制层参数：受击硬直、眩晕时长与无敌时间。</summary>
+        /// <summary>控制层参数：受击硬直与无敌时间。</summary>
         [Serializable]
         public class ControlSettings
         {
             public float HurtStunTime = 0.25f;    // 受击硬直时长
-            public float StunTime = 0.5f;         // 眩晕时长
             public float InvincibilityTime = 0.5f; // 受击后的无敌时长
         }
     }

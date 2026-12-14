@@ -5,7 +5,7 @@ namespace Reverie.Game
 {
     /// <summary>
     /// 玩家入口组件：创建上下文与三域状态机，按固定顺序驱动采样、仲裁、控制、运动、行为与动画。
-    /// 同时接收外部控制请求（受击、眩晕、死亡）并提供碰撞落地信息。
+    /// 同时接收外部控制请求（受击、受控、死亡）并提供碰撞落地信息。
     /// </summary>
     public class PlayerController : MonoBehaviour
     {
@@ -57,10 +57,16 @@ namespace Reverie.Game
             _ctx?.Arbiter.Submit(PlayerRequestType.Hurt, knockback);
         }
 
-        /// <summary>提交眩晕请求。</summary>
-        public void Stun()
+        /// <summary>提交受控请求：进入坐火休息、开宝箱、过场动画等外部控制状态。</summary>
+        public void EnterBusy()
         {
-            _ctx?.Arbiter.Submit(PlayerRequestType.Stun);
+            _ctx?.Arbiter.Submit(PlayerRequestType.Busy);
+        }
+
+        /// <summary>结束受控状态并恢复正常操作。</summary>
+        public void ExitBusy()
+        {
+            _ctx?.Control.ExitBusy();
         }
 
         /// <summary>提交死亡请求。</summary>

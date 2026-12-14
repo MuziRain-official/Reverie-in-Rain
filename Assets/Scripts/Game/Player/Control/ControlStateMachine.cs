@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Reverie.Game
 {
     /// <summary>
-    /// 控制层状态机：管理正常、受击、眩晕、死亡四种权限状态。
+    /// 控制层状态机：管理正常、受击、受控、死亡四种权限状态。
     /// 非正常状态屏蔽玩家输入并强制终止行为层动作，运动层继续处理重力与落地。
     /// </summary>
     public class ControlStateMachine : FsmBase<ControlStateId>
@@ -21,7 +21,7 @@ namespace Reverie.Game
             Ctx = ctx;
             Register(ControlStateId.Normal, new NormalState(this));
             Register(ControlStateId.Hurt, new HurtState(this));
-            Register(ControlStateId.Stunned, new StunnedState(this));
+            Register(ControlStateId.Busy, new BusyState(this));
             Register(ControlStateId.Dead, new DeadState(this));
         }
 
@@ -55,18 +55,20 @@ namespace Reverie.Game
                     ChangeState(ControlStateId.Hurt);
                     break;
 
-                case PlayerRequestType.Stun:
-                    if (IsInvincible) return;
-                    PendingStunDuration = request.Duration > 0f
-                        ? request.Duration
-                        : Ctx.Config.Control.StunTime;
-                    ChangeState(ControlStateId.Stunned);
+                case PlayerRequestType.Busy:
+                    ChangeState(ControlStateId.Busy);
                     break;
             }
         }
 
+        /// <summary>结束受控状态并恢复正常操作。</summary>
+        public void ExitBusy()
+        {
+            if (Is(ControlStateId.Busy))
+                ChangeState(ControlStateId.Normal);
+        }
+
         internal Vector2 PendingKnockback { get; private set; }
-        internal float PendingStunDuration { get; private set; }
 
         internal Vector2 ConsumeKnockback()
         {
@@ -75,11 +77,5 @@ namespace Reverie.Game
             return velocity;
         }
 
-        internal float ConsumeStunDuration()
-        {
-            var duration = PendingStunDuration;
-            PendingStunDuration = 0f;
-            return duration;
-        }
     }
 }

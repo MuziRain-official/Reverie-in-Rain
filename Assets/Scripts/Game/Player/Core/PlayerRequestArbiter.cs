@@ -7,20 +7,19 @@ namespace Reverie.Game
     {
         Death = 0,
         Hurt = 1,
-        Stun = 2,
+        Busy = 2,
     }
 
-    /// <summary>一条控制层请求，携带击退速度或持续时间。</summary>
+    /// <summary>一条控制层请求，携带击退速度。</summary>
     public struct PlayerRequest
     {
         public PlayerRequestType Type;
         public Vector2 Velocity;
-        public float Duration;
     }
 
     /// <summary>
     /// 玩家请求仲裁器：同一轮只提交优先级最高的一条请求给控制层执行。
-    /// 当前用于处理外部造成的死亡、受击与眩晕请求。
+    /// 当前用于处理外部造成的死亡、受击与受控请求。
     /// </summary>
     public class PlayerRequestArbiter
     {
@@ -34,9 +33,9 @@ namespace Reverie.Game
         }
 
         /// <summary>提交一条请求；更高优先级的请求会覆盖同帧已有的低优先级请求。</summary>
-        public void Submit(PlayerRequestType type, Vector2 velocity = default, float duration = 0f)
+        public void Submit(PlayerRequestType type, Vector2 velocity = default)
         {
-            var request = new PlayerRequest { Type = type, Velocity = velocity, Duration = duration };
+            var request = new PlayerRequest { Type = type, Velocity = velocity };
             if (!_hasPending || type < _pending.Type)
             {
                 _pending = request;

@@ -43,5 +43,4 @@ MonoBehaviour:
     ExitTime: 0.417
   Control:
     HurtStunTime: 0.25
-    StunTime: 0.5
     InvincibilityTime: 0.5
